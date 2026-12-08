@@ -1,3 +1,5 @@
+import "./GuestHeader.css";
+
 export function GuestHeader({ roomNumber, onLogOut, onOpenGuide }) {
   return (
     <header
