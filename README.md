@@ -32,6 +32,7 @@ Gnani AI integrations, and engineering overview.|
 | [Gnani Timbre TTS](docs/GNANI_TIMBRE_TTS.md) | Timbre integration, model configuration, voice selection, and audio output. |
 | [Reasoning Provider](docs/REASONING_PROVIDER.md) | Provider abstraction, Ollama, OpenRouter, and structured AI responses. |
 | [System Architecture](docs/SYSTEM_ARCHITECTURE.md) | Application layers, request lifecycle, data flow, and service boundaries. |
+| [API Call Flow](docs/API_CALL_FLOW.md) | Frontend routes, backend provider calls, and their layer-by-layer links. |
 | [Docker Guide](docs/DOCKER.md) | Build and run the frontend and backend containers with Docker Compose. |
 
 

@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from app.db.models.enums import GuestLanguage
 from app.db.models.raw_input import RawInput
 from app.providers.gnani.stt import GnaniSTT
-from app.providers.reasoning.ollama import OllamaProvider
+from app.providers.reasoning.base import ReasoningProvider
 from app.schemas.conversation_turn import ConversationTurnProcessingResult
 from app.schemas.raw_input import RawInputCreate, RawInputResponse
 from app.schemas.voice_ingestion import VoiceIngestionResponse
@@ -22,7 +22,7 @@ class VoiceIngestionServices:
     def __init__(
         self,
         stt_provider: GnaniSTT,
-        reasoning_provider: OllamaProvider,
+        reasoning_provider: ReasoningProvider,
         task_extraction_service: TaskExtractionServices | None = None,
     ) -> None:
         self.stt_provider = stt_provider

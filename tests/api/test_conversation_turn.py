@@ -144,25 +144,25 @@ async def test_conversation_turn_processes_and_persists_confirmation(
 
     with (
         patch(
-            "app.api.conversation.VoiceIngestionServices",
+            "app.api.conversation_turn.VoiceIngestionServices",
             return_value=ingestion_service,
         ),
         patch(
-            "app.api.conversation.ConversationServices.get_pending_proposal",
+            "app.api.conversation_turn.ConversationServices.get_pending_proposal",
             return_value=(request_raw_input_id, [task]),
         ),
         patch(
-            "app.api.conversation.TTSService",
+            "app.api.conversation_turn.TTSService",
             return_value=tts_service,
         ),
         patch(
-            "app.api.conversation.ServiceRequestServices.create_service_requests",
+            "app.api.conversation_turn.ServiceRequestServices.create_service_requests",
         ) as create_requests,
         patch(
-            "app.api.conversation.ConversationServices.save_turn_message",
+            "app.api.conversation_turn.ConversationServices.save_turn_message",
         ) as save_turn_message,
         patch(
-            "app.api.conversation.ConversationServices.end_conversation",
+            "app.api.conversation_turn.ConversationServices.end_conversation",
             return_value=conversation,
         ) as end_conversation,
     ):
@@ -383,11 +383,11 @@ async def test_conversation_end_intent_controls_closing(
 
     with (
         patch(
-            "app.api.conversation.VoiceIngestionServices",
+            "app.api.conversation_turn.VoiceIngestionServices",
             return_value=ingestion_service,
         ),
         patch(
-            "app.api.conversation.ConversationServices.get_pending_proposal",
+            "app.api.conversation_turn.ConversationServices.get_pending_proposal",
             return_value=(
                 (pending_raw_input_id, [pending_task])
                 if has_pending_proposal
@@ -395,18 +395,18 @@ async def test_conversation_end_intent_controls_closing(
             ),
         ),
         patch(
-            "app.api.conversation.ConversationServices.save_turn_message",
+            "app.api.conversation_turn.ConversationServices.save_turn_message",
         ) as save_turn_message,
         patch(
-            "app.api.conversation.ConversationServices.end_conversation",
+            "app.api.conversation_turn.ConversationServices.end_conversation",
             return_value=conversation,
         ) as end_conversation,
         patch(
-            "app.api.conversation.TTSService",
+            "app.api.conversation_turn.TTSService",
             return_value=tts_service,
         ),
         patch(
-            "app.api.conversation.ServiceRequestServices.create_service_requests",
+            "app.api.conversation_turn.ServiceRequestServices.create_service_requests",
         ) as create_requests,
     ):
         from app.api.conversation import _process_audio_turn
