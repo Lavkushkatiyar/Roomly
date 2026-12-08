@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { useMicrophoneReadiness } from "./useMicrophoneReadiness";
+import { useMicrophoneReadiness } from "../../hooks/useMicrophoneReadiness";
 import "./guest-onboarding-modal.css";
 
 function DemoVideo({ src }) {

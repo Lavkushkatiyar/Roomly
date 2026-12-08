@@ -6,10 +6,10 @@ import { GuestActivity } from "./GuestActivity";
 import { GreetingSection } from "./GreetingSection";
 import { IngestionResults } from "./IngestionResults";
 import { VoiceControl } from "./VoiceControl";
-import { useGuestGreeting } from "./useGuestGreeting";
 import { GuestOnboardingModal } from "../onboarding/GuestOnboardingModal";
 import { useAudioRecorder } from "../../hooks/useAudioRecorder";
 import { useConversationTurn } from "../../hooks/useConversationTurn";
+import { useGuestGreeting } from "../../hooks/useGuestGreeting";
 import { useServiceRequests } from "../../hooks/useServiceRequests";
 import {
   hasGuestSkippedOnboarding,
