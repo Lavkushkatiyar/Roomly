@@ -16,11 +16,6 @@ from fastapi import (
 )
 from sqlalchemy.orm import Session
 
-from app.api.conversation_responses import (
-    CONFIRMATION_RESPONSES,
-    CONVERSATION_CLOSING_RESPONSES,
-    PENDING_CONFIRMATION_RESPONSES,
-)
 from app.db.models.conversation import Conversation
 from app.db.models.enums import GuestLanguage
 from app.db.session import get_db
@@ -44,6 +39,11 @@ from app.services.conversation_services import ConversationServices
 from app.services.service_requests import ServiceRequestServices
 from app.services.tts_service import TTSService
 from app.services.voice_ingestion import VoiceIngestionServices
+from app.utils.ai_filler_responses import (
+    CONFIRMATION_RESPONSES,
+    CONVERSATION_CLOSING_RESPONSES,
+    PENDING_CONFIRMATION_RESPONSES,
+)
 
 logger = logging.getLogger(__name__)
 router = APIRouter()

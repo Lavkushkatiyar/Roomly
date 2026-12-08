@@ -53,6 +53,7 @@ class VoiceIngestionServices:
             audio=audio, language=guest_language.value, filename=filename
         )
         transcript = transcription.text.strip()
+
         logger.info(
             "STT layer passed | conversation_id=%s provider=%s provider_request_id=%s "
             "transcript_chars=%d duration_ms=%.0f",

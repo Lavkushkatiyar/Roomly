@@ -142,6 +142,7 @@ class OllamaProvider:
         conversation_history = "\n".join(
             f"{message['role']}: {message['content']}" for message in (context or [])
         )
+        schema = ConversationTurnResult.model_json_schema()
 
         user_content = (
             f"Guest language: {language}\n\n"
@@ -164,7 +165,7 @@ class OllamaProvider:
             ],
             "stream": False,
             "think": False,
-            "format": ConversationTurnResult.model_json_schema(),
+            "format": schema,
             "options": {
                 "temperature": 0,
                 "num_ctx": 8192,
