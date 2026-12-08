@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { AudioWaveform } from "./AudioWaveform";
 import { CallStatus } from "./CallStatus";
+import { GuestActivity } from "./GuestActivity";
 import { GuestOnboardingModal } from "./GuestOnboardingModal";
 import { GreetingSection } from "./GreetingSection";
 import { IngestionResults } from "./IngestionResults";
@@ -19,67 +20,6 @@ import { synthesizeNaturalMessage } from "../utils/naturalSpeech";
 import "./guest-call.css";
 
 const MINIMUM_GREETING_RING_MS = 600;
-const SERVICE_CATEGORIES = [
-  {
-    name: "Housekeeping",
-    services:
-      "Room cleaning, fresh towels, pillow menu, toiletries, laundry, extra bedding, turndown service",
-  },
-  {
-    name: "Dining & Beverages",
-    services:
-      "Breakfast, lunch, dinner, snacks, beverages, bottled water, dietary meals, restaurant reservations",
-  },
-  {
-    name: "Room Assistance",
-    services:
-      "AC, plumbing, electrical, TV, Wi-Fi, door lock, safe and general maintenance",
-  },
-];
-
-function formatRequestLabel(value) {
-  return value
-    .toLowerCase()
-    .split("_")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-}
-
-function formatRequestTime(value) {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) {
-    return "Submission time unavailable";
-  }
-
-  return `Submitted ${date.toLocaleString(undefined, {
-    dateStyle: "medium",
-    timeStyle: "short",
-  })}`;
-}
-
-function ServiceCategory({ name, services }) {
-  const [expanded, setExpanded] = useState(false);
-
-  return (
-    <article className="guest-call__service-card">
-      <h3 className="guest-call__service-name">{name}</h3>
-      <p
-        className={`guest-call__service-list${expanded ? " guest-call__service-list--expanded" : ""}`}
-      >
-        {services}
-      </p>
-      <button
-        className="guest-call__service-toggle"
-        type="button"
-        aria-expanded={expanded}
-        onClick={() => setExpanded((current) => !current)}
-      >
-        {expanded ? "Show less" : "Show more"}
-      </button>
-    </article>
-  );
-}
-
 export function GuestCallScreen({
   roomId,
   guestLanguage,
@@ -427,124 +367,12 @@ export function GuestCallScreen({
           )}
         </section>
         <IngestionResults result={result} />
-        <div className="guest-call__activity">
-          <section
-            className="guest-call__activity-section"
-            aria-labelledby="guest-services-title"
-          >
-            <div className="guest-call__activity-heading">
-              <span className="guest-call__activity-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M4 10.5 12 4l8 6.5V20H4v-9.5Z"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M9 20v-6h6v6M8 10h.01M12 10h.01M16 10h.01"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
-              <h2
-                className="guest-call__activity-title"
-                id="guest-services-title"
-              >
-                Your Services
-              </h2>
-            </div>
-            <div className="guest-call__service-listing">
-              {SERVICE_CATEGORIES.map((category) => (
-                <ServiceCategory
-                  key={category.name}
-                  name={category.name}
-                  services={category.services}
-                />
-              ))}
-            </div>
-          </section>
-
-          <section
-            className="guest-call__activity-section"
-            id="guest-requests"
-            aria-labelledby="guest-requests-title"
-          >
-            <div className="guest-call__activity-heading">
-              <span className="guest-call__activity-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M6 4.5h12v15H6zM9 8h6M9 11.5h6M9 15h3"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-              <h2
-                className="guest-call__activity-title"
-                id="guest-requests-title"
-              >
-                Your Requests
-              </h2>
-            </div>
-            {requestsStatus === "loading" && (
-              <div className="guest-call__activity-card" role="status">
-                <p>Loading your requests…</p>
-              </div>
-            )}
-            {requestsStatus === "error" && (
-              <div className="guest-call__activity-card">
-                <p role="alert">{requestsError}</p>
-                <button
-                  className="guest-call__requests-retry"
-                  type="button"
-                  onClick={() => void reloadRequests()}
-                >
-                  Try again
-                </button>
-              </div>
-            )}
-            {requestsStatus === "loaded" && requests.length === 0 && (
-              <div className="guest-call__activity-card">
-                <p>No confirmed requests for this room yet.</p>
-              </div>
-            )}
-            {requestsStatus === "loaded" && requests.length > 0 && (
-              <div className="guest-call__request-list">
-                {requests.map((request) => (
-                  <article
-                    className="guest-call__activity-card guest-call__request-card"
-                    key={request.id}
-                  >
-                    <div className="guest-call__request-meta">
-                      <span className="guest-call__request-category">
-                        {formatRequestLabel(request.category)}
-                      </span>
-                      <span
-                        className={`guest-call__request-status guest-call__request-status--${request.status.toLowerCase()}`}
-                      >
-                        {formatRequestLabel(request.status)}
-                      </span>
-                    </div>
-                    <p className="guest-call__request-summary">
-                      {request.staff_summary}
-                    </p>
-                    <time
-                      className="guest-call__request-time"
-                      dateTime={request.created_at}
-                    >
-                      {formatRequestTime(request.created_at)}
-                    </time>
-                  </article>
-                ))}
-              </div>
-            )}
-          </section>
-        </div>
+        <GuestActivity
+          requests={requests}
+          requestsStatus={requestsStatus}
+          requestsError={requestsError}
+          onRetryRequests={() => void reloadRequests()}
+        />
       </div>
       {(showOnboarding || isGuideOpen) && (
         <GuestOnboardingModal
