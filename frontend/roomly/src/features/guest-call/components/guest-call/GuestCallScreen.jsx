@@ -3,18 +3,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AudioWaveform } from "./AudioWaveform";
 import { CallStatus } from "./CallStatus";
 import { GuestActivity } from "./GuestActivity";
-import { GuestOnboardingModal } from "./GuestOnboardingModal";
 import { GreetingSection } from "./GreetingSection";
 import { IngestionResults } from "./IngestionResults";
 import { VoiceControl } from "./VoiceControl";
 import { useGuestGreeting } from "./useGuestGreeting";
-import { useAudioRecorder } from "../hooks/useAudioRecorder";
-import { useConversationTurn } from "../hooks/useConversationTurn";
-import { useServiceRequests } from "../hooks/useServiceRequests";
+import { GuestOnboardingModal } from "../onboarding/GuestOnboardingModal";
+import { useAudioRecorder } from "../../hooks/useAudioRecorder";
+import { useConversationTurn } from "../../hooks/useConversationTurn";
+import { useServiceRequests } from "../../hooks/useServiceRequests";
 import {
   hasGuestSkippedOnboarding,
   saveGuestOnboardingPreference,
-} from "../utils/guestOnboarding";
+} from "../../utils/guestOnboarding";
 import "./guest-call.css";
 
 export function GuestCallScreen({

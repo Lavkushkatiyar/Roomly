@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { GUEST_LANGUAGES } from "../utils/guestSession";
+import { GUEST_LANGUAGES } from "../../utils/guestSession";
 import "./room-entry.css";
 
 export function RoomEntryScreen({ onEnter }) {

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { playAudioBlob } from "../utils/audioPlayback";
-import { playGreetingChime } from "../utils/greetingChime";
-import { synthesizeNaturalMessage } from "../utils/naturalSpeech";
+import { playAudioBlob } from "../../utils/audioPlayback";
+import { playGreetingChime } from "../../utils/greetingChime";
+import { synthesizeNaturalMessage } from "../../utils/naturalSpeech";
 
 const MINIMUM_GREETING_RING_MS = 600;
 

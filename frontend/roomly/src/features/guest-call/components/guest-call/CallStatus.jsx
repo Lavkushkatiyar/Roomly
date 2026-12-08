@@ -1,4 +1,4 @@
-import { MAX_RECORDING_DURATION_SECONDS } from "../hooks/useAudioRecorder";
+import { MAX_RECORDING_DURATION_SECONDS } from "../../hooks/useAudioRecorder";
 
 const STATUS_LABELS = {
   idle: "Tap to start your call",
