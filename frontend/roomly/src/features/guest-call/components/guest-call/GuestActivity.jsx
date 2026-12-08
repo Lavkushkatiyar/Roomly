@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import "./GuestActivity.css";
+
 const SERVICE_CATEGORIES = [
   {
     name: "Housekeeping",
